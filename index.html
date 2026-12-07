@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09091c"><meta name="description" content="Universo Chat 3D — explore planetas, encontre pessoas e compartilhe suas aventuras.">
+<title>Universo Chat 3D</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#f5f3ff;--muted:#aaa8ca;--purple:#7146f5;--blue:#168de9;--gold:#ffc629}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding-bottom:110px;color:var(--ink);font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#24134c 0%,transparent 52%),linear-gradient(155deg,#100b2b,#09091b 52%,#071a2a)}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:radial-gradient(1px 1px at 10% 15%,#fff 90%,transparent),radial-gradient(2px 2px at 80% 30%,#d5d2ff 90%,transparent),radial-gradient(1px 1px at 60% 75%,#fff 90%,transparent),radial-gradient(1px 1px at 30% 88%,#8fdfff 90%,transparent);background-size:230px 210px}
+.top{max-width:1050px;margin:auto;padding:20px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#7460ff;font-weight:900;font-size:23px;letter-spacing:1px}.logo small{font-size:10px;color:#171326;background:var(--gold);border-radius:12px;padding:6px 10px;letter-spacing:0}.wallet{display:flex;gap:8px;flex:1;justify-content:flex-end;flex-wrap:wrap}.wallet span{border:1px solid #ffffff20;background:#ffffff0d;border-radius:28px;padding:9px 13px;white-space:nowrap}.wallet b{font-size:13px}.music{border:1px solid #ffffff25;border-radius:24px;background:#ffffff0c;color:#eeeaff;padding:10px 13px;font-weight:700;cursor:pointer}.music span:first-child{color:#b9a6ff;margin-right:6px}
+main{max-width:1050px;margin:auto;padding:0 20px}.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:15px 0}.quick-actions a{min-height:83px;border:1px solid #ffffff20;border-radius:23px;background:linear-gradient(145deg,#2a2449,#1c1a35);display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;text-decoration:none;font-weight:750;text-align:center}.quick-actions a span{font-size:21px}
+.game-scene{height:420px;position:relative;overflow:hidden;border-radius:27px;border:1px solid #ffffff28;box-shadow:0 20px 55px #0006;background:#10185a}.game-scene>img{width:100%;height:100%;object-fit:cover;object-position:center 47%;display:block}.scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,#080b3b18 40%,#090d2b8c 100%);pointer-events:none}.scene-chip{position:absolute;top:15px;left:16px;padding:9px 13px;border:1px solid #ffffff38;border-radius:20px;background:#11143caa;backdrop-filter:blur(8px);font-size:10px;font-weight:900;letter-spacing:1.2px}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6af2ad;box-shadow:0 0 10px #6af2ad;margin-right:7px}.scene-caption{position:absolute;bottom:16px;left:17px;font-size:12px;font-weight:700;text-shadow:0 2px 8px #000}
+.orbit{position:absolute;pointer-events:none;border:1px solid #a7eaff8a;border-radius:50%;width:240px;height:75px;right:8%;top:12%;transform:rotate(-24deg);animation:orbitSpin 12s linear infinite}.orbit-two{width:190px;height:58px;right:12%;top:16%;border-color:#d6aaff88;animation-duration:17s;animation-direction:reverse}.orbit-three{width:130px;height:42px;right:15%;top:20%;border-color:#ffe49c88;animation-duration:22s}.orbit-planet{position:absolute;display:block;border-radius:50%;top:50%;left:-8px;transform:translateY(-50%);width:20px;height:20px;background:radial-gradient(circle at 30% 25%,#fff,#73e8ff 38%,#3457bc 78%);box-shadow:0 0 18px #6eeaff}.p2{width:14px;height:14px;background:radial-gradient(circle at 30% 25%,#fff,#d7a2ff 50%,#7347d9);box-shadow:0 0 15px #c18cff}.p3{width:11px;height:11px;background:radial-gradient(circle at 30% 25%,#fff,#ffe38a 55%,#d17a38);box-shadow:0 0 14px #ffd36a}@keyframes orbitSpin{from{transform:rotate(-24deg)}to{transform:rotate(336deg)}}
+.drone{position:absolute;right:8%;bottom:19%;width:45px;height:20px;border-radius:12px;background:linear-gradient(90deg,#b9c7e8,#52658f);box-shadow:0 4px 12px #0008;animation:droneFloat 3s ease-in-out infinite}.drone span{position:absolute;left:15px;top:-4px;color:#9ff5ff;font-size:20px}.drone i,.drone b{position:absolute;top:-4px;width:18px;height:3px;border-radius:5px;background:#bceeff;box-shadow:0 0 7px #8feaff}.drone i{left:-9px}.drone b{right:-9px}@keyframes droneFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-11px) rotate(3deg)}}
+.panel{margin-top:18px;border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(145deg,#201e38ed,#14182bed);padding:24px;box-shadow:0 15px 40px #0002}.welcome-head,.heading{display:flex;align-items:center;gap:13px}.emblem{font-size:30px;color:#ffce4b}.welcome-head small,.heading small,.portal>small{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#aaa1e7}.welcome h1{font-size:20px;margin:4px 0}.welcome p,.share-panel>p,.portal p{color:var(--muted);font-size:13px;line-height:1.7}.main-btn{display:flex;align-items:center;justify-content:space-between;gap:25px;max-width:340px;margin-top:17px;padding:15px 18px;border-radius:16px;background:linear-gradient(110deg,#7042f2,#1389e9);color:white;text-decoration:none;font-weight:900;font-size:12px;letter-spacing:.4px;box-shadow:0 10px 25px #3b47d044}.main-btn span{font-size:20px}.heading>span{font-size:26px}.heading h2{font-size:19px;margin:4px 0}.feature{display:flex;align-items:center;gap:13px;padding:15px 0;border-top:1px solid #ffffff13}.feature:first-of-type{margin-top:13px}.feature-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#6650b52e;font-size:22px}.feature div:nth-child(2){flex:1}.feature b,.feature small{display:block}.feature b{font-size:13px}.feature small{font-size:11px;color:#a5a1c4;margin-top:4px}.chevron{font-size:24px;color:#aaa2d1}
+.share-panel>p{margin:13px 0 17px}.share-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.share-btn{min-height:105px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:15px;border-radius:17px;border:1px solid #ffffff20;background:#ffffff09;color:#f5f3ff;cursor:pointer;transition:.2s}.share-btn:hover{border-color:#8e7bff;transform:translateY(-2px);background:#ffffff12}.share-btn>span{font-size:21px}.share-btn b{font-size:12px}.share-btn small{font-size:10px;color:#aaa8ca}.share-btn.primary{background:linear-gradient(130deg,#5633c9,#145fae);border-color:#a99bff66}.share-btn.primary small{color:#dedaff}.share-status{font-size:11px!important;color:#b9b4db!important;min-height:18px}.instagram-note{display:block;color:#817e9f;font-size:10px;line-height:1.6;margin-top:8px}.photo-preview{display:flex;align-items:center;gap:12px;padding:10px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff18}.photo-preview img{width:68px;height:68px;object-fit:cover;border-radius:9px}.photo-preview span{font-size:11px;color:#d8d4f5;overflow-wrap:anywhere}
+.portal{text-align:center;position:relative;overflow:hidden;padding:32px 22px}.portal h2{font-size:24px;margin:10px 0}.portal p{max-width:450px;margin:auto}.portal .main-btn{margin:18px auto 0}.disabled{opacity:.6;pointer-events:none;justify-content:center}
+.bottom-nav{position:fixed;z-index:5;left:50%;bottom:9px;transform:translateX(-50%);width:min(680px,calc(100% - 16px));display:flex;justify-content:space-around;align-items:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));border:1px solid #ffffff25;border-radius:30px;background:#171538ed;backdrop-filter:blur(16px);box-shadow:0 12px 40px #0008}.bottom-nav a{min-width:0;flex:1;text-align:center;text-decoration:none;color:#aaa8cf;padding:7px 1px;border-radius:19px}.bottom-nav a span{display:block;font-size:20px}.bottom-nav a small{display:block;font-size:8px;margin-top:3px;font-weight:650}.bottom-nav a.selected{background:linear-gradient(150deg,#7142f4,#078fe5);color:white}footer{text-align:center;color:#777493;font-size:9px;letter-spacing:1px;padding:24px 10px 8px}
+@media(max-width:600px){body{padding-bottom:100px}.top{padding:15px 13px 10px;gap:8px}.logo{font-size:18px}.logo small{font-size:8px;padding:5px 8px}.wallet{order:3;flex-basis:100%;justify-content:flex-start;gap:6px}.wallet span{padding:8px 10px;font-size:12px}.wallet b{font-size:11px}.music{margin-left:auto;font-size:10px;padding:9px 10px}main{padding:0 13px}.quick-actions{gap:8px;margin-top:12px}.quick-actions a{min-height:78px;border-radius:19px;flex-direction:column;gap:4px;font-size:12px}.quick-actions a span{font-size:19px}.game-scene{height:410px;border-radius:23px}.orbit{right:-3%;top:15%;width:190px}.orbit-two{right:0;top:19%;width:155px}.orbit-three{right:6%;top:22%;width:120px}.drone{right:7%;bottom:17%}.panel{padding:19px;border-radius:22px}.welcome h1{font-size:17px}.welcome p,.share-panel>p,.portal p{font-size:12px}.heading h2{font-size:17px}.share-grid{gap:8px}.share-btn{min-height:98px;padding:12px}.share-btn b{font-size:11px}.bottom-nav{width:calc(100% - 12px);bottom:5px}.bottom-nav a span{font-size:18px}.bottom-nav a small{font-size:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+.owner-entry{display:flex;align-items:center;justify-content:space-between;gap:15px}.owner-entry small,.owner-modal>small{display:block;color:#aaa1e7;font-size:9px;font-weight:900;letter-spacing:1.5px;margin-bottom:7px}.owner-entry b{font-size:14px}.owner-entry p{margin:5px 0 0;color:#aaa8ca;font-size:11px}.owner-open,.owner-logout{border:1px solid #ffffff28;border-radius:13px;padding:12px 15px;background:#ffffff0c;color:#f5f3ff;font-weight:800;cursor:pointer}.modal-backdrop{position:fixed;z-index:20;inset:0;background:#050611d9;backdrop-filter:blur(10px);display:grid;place-items:center;padding:18px}.modal-backdrop[hidden]{display:none}.owner-modal{width:min(430px,100%);position:relative;border:1px solid #ffffff2c;border-radius:24px;padding:28px;background:linear-gradient(145deg,#252044,#11162b);box-shadow:0 25px 90px #000b}.owner-modal h2{font-size:22px;margin:8px 0 20px}.modal-close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:#fff;font-size:28px;cursor:pointer}.owner-modal label{display:block;margin:13px 0 7px;font-size:11px;color:#c9c5e6;font-weight:700}.owner-modal input{width:100%;border:1px solid #ffffff2a;border-radius:12px;background:#080d20;color:#fff;padding:14px;font:inherit;outline:none}.owner-modal input:focus{border-color:#9279ff}.owner-modal form .main-btn{width:100%;border:0;cursor:pointer;margin-top:18px}.login-status{font-size:11px;color:#ffb7c5;min-height:16px}.owner-modal #ownerDashboard p{font-size:13px;line-height:1.6;color:#c5c1e2}.owner-welcome{color:#8ef0c2}.owner-logout{margin-top:8px}@media(max-width:560px){.owner-entry{align-items:flex-start;flex-direction:column}.owner-open{width:100%}}
+
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header class="top">
+  <a class="logo" href="#"><span>UNIVERSO</span><small>BETA</small></a>
+  <div class="wallet"><span>💎 <b>137.18 UG</b></span><span>🪙 <b>3136 CS</b></span><span>⭐ <b>387</b></span></div>
+  <button class="music" id="music" aria-pressed="false"><span id="musicIcon">♫</span><span id="musicText">Música desligada</span></button>
+</header>
+<main>
+  <section class="quick-actions">
+    <a href="#sobre"><span>ℹ️</span> Informações</a><a href="#personalizar"><span>🌿</span> Decorar</a><a href="#compartilhar"><span>📡</span> Compartilhar</a>
+  </section>
+
+  <section class="game-scene" aria-label="Cenário do Universo Chat 3D">
+    <img src="cena-jogo.png" alt="Cenário do planeta do Universo Chat 3D">
+    <div class="scene-shade"></div>
+    <div class="orbit orbit-one"><i class="orbit-planet p1"></i></div>
+    <div class="orbit orbit-two"><i class="orbit-planet p2"></i></div>
+    <div class="orbit orbit-three"><i class="orbit-planet p3"></i></div>
+    <div class="drone"><span>✣</span><i></i><b></b></div>
+    <div class="scene-chip"><span class="live-dot"></span> SEU UNIVERSO · 3D</div>
+    <div class="scene-caption">Explore. Encontre. Viva novas histórias.</div>
+  </section>
+
+  <section class="welcome panel" id="sobre">
+    <div class="welcome-head"><span class="emblem">✦</span><div><small>BEM-VINDO AO</small><h1>UNIVERSO CHAT 3D</h1></div></div>
+    <p>Um mundo para explorar planetas, conhecer pessoas e criar momentos inesquecíveis.</p>
+    <a class="main-btn" href="#entrar">ENTRAR NO UNIVERSO <span>➜</span></a>
+  </section>
+
+  <section class="panel features" id="personalizar">
+    <div class="heading"><span>✧</span><div><small>DESCUBRA MAIS</small><h2>Seu universo, suas aventuras</h2></div></div>
+    <div class="feature"><span class="feature-icon">🪐</span><div><b>Planetas e cenários</b><small>Explore os mundos do Universo Chat 3D.</small></div><span class="chevron">›</span></div>
+    <div class="feature"><span class="feature-icon">👥</span><div><b>Social</b><small>Encontre pessoas e compartilhe experiências.</small></div><span class="chevron">›</span></div>
+    <div class="feature"><span class="feature-icon">🏆</span><div><b>Desafios e ranking</b><small>Participe das atividades do universo.</small></div><span class="chevron">›</span></div>
+  </section>
+
+  <section class="panel share-panel" id="compartilhar">
+    <div class="heading"><span>📡</span><div><small>ESPALHE A NOVIDADE</small><h2>Compartilhe o Universo</h2></div></div>
+    <p>Convide amigos para conhecer o jogo ou compartilhe uma foto da sua aventura.</p>
+    <div class="share-grid">
+      <button class="share-btn primary" id="shareLink"><span>↗</span><b>Compartilhar link</b><small>Enviar para amigos</small></button>
+      <button class="share-btn" id="copyLink"><span>🔗</span><b>Copiar link</b><small>Colar onde quiser</small></button>
+      <button class="share-btn" id="instagram"><span>📸</span><b>Instagram</b><small>Abrir para publicar</small></button>
+      <button class="share-btn" id="sharePhoto"><span>🖼️</span><b>Compartilhar foto</b><small>Escolher imagem do jogo</small></button>
+    </div>
+    <input id="photoPicker" type="file" accept="image/*" hidden>
+    <p class="share-status" id="shareStatus" aria-live="polite">Dica: escolha uma captura de tela do jogo para compartilhar com seus amigos.</p>
+    <div class="photo-preview" id="photoPreview" hidden><img id="previewImage" alt="Prévia da foto selecionada"><span id="previewName"></span></div>
+    <small class="instagram-note">O Instagram abre para você concluir a publicação. O site não acessa sua conta nem publica sem sua confirmação.</small>
+  </section>
+
+  <section class="panel" id="novidades"><div class="heading"><span>📸</span><div><small>ACOMPANHE O JOGO</small><h2>Novidades do Universo</h2></div></div><div id="publicGamePhotos"><p>As fotos e novidades do jogo aparecerão aqui.</p></div></section>
+
+  <section class="panel owner-entry">
+    <div><small>ÁREA RESTRITA</small><b>Área do fundador</b><p>Acesso administrativo protegido.</p></div>
+    <button class="owner-open" id="ownerOpen" type="button">Entrar como dono</button>
+  </section>
+
+  <section class="panel portal" id="entrar">
+    <small>PORTAL DE ACESSO</small><h2>Pronto para explorar?</h2>
+    <p>Adicione o endereço oficial do jogo para ativar a entrada por este site.</p>
+    <a class="main-btn disabled" id="officialWebLink" href="#" aria-disabled="true">VERSÃO WEB EM BREVE <span>✦</span></a><a class="main-btn disabled" id="officialApkLink" href="#" aria-disabled="true">BAIXAR APK <span>⬇</span></a>
+  </section>
+</main>
+<nav class="bottom-nav" aria-label="Navegação">
+  <a href="#sobre"><span>🪐</span><small>Planetas</small></a><a href="#sobre"><span>👥</span><small>Social</small></a><a href="#compartilhar"><span>✉️</span><small>Correio</small></a><a class="selected" href="#"><span>💬</span><small>Chat</small></a><a href="#personalizar"><span>🏆</span><small>Ranking</small></a><a href="#personalizar"><span>🛍️</span><small>Loja</small></a><a href="#sobre"><span>🛠️</span><small>Menu</small></a>
+</nav>
+<div class="modal-backdrop" id="ownerModal" hidden>
+  <section class="owner-modal" role="dialog" aria-modal="true" aria-labelledby="ownerTitle">
+    <button class="modal-close" id="ownerClose" aria-label="Fechar" type="button">×</button>
+    <small>ACESSO RESTRITO</small><h2 id="ownerTitle">Painel do fundador</h2>
+    <form id="ownerLogin">
+      <label for="ownerUser">Usuário</label><input id="ownerUser" autocomplete="username" required maxlength="40" placeholder="Seu usuário">
+      <label for="ownerPass">Senha</label><input id="ownerPass" type="password" autocomplete="current-password" required maxlength="200" placeholder="Sua senha">
+      <button class="main-btn" type="submit">ENTRAR NO PAINEL <span>➜</span></button>
+      <p class="login-status" id="loginStatus" aria-live="polite"></p>
+    </form>
+    <div id="ownerDashboard" hidden>
+      <p class="owner-welcome">Acesso autorizado. Bem-vindo, <b>IIBERTOX</b>.</p>
+      <h3>Publicar foto do jogo</h3>
+      <label for="ownerPhoto">Escolher imagem</label><input id="ownerPhoto" type="file" accept="image/*">
+      <label for="ownerCaption">Descrição</label><input id="ownerCaption" maxlength="160" placeholder="Novidade do Universo Chat 3D">
+      <button class="main-btn" id="publishOwnerPhoto" type="button">PUBLICAR FOTO <span>📸</span></button>
+      <p id="ownerPhotoStatus" class="login-status"></p>
+      <h3>Links oficiais</h3>
+      <label for="ownerApk">Link do APK</label><input id="ownerApk" type="url" placeholder="https://...">
+      <label for="ownerWeb">Link da versão Web</label><input id="ownerWeb" type="url" placeholder="https://...">
+      <label for="ownerInstagram">Link do Instagram</label><input id="ownerInstagram" type="url" placeholder="https://instagram.com/...">
+      <button class="main-btn" id="saveOwnerLinks" type="button">SALVAR LINKS <span>✓</span></button>
+      <p id="ownerLinksStatus" class="login-status"></p>
+      <button class="owner-logout" id="ownerLogout" type="button">Sair do painel</button>
+    </div>
+  </section>
+</div>
+<footer>© <span id="year"></span> UNIVERSO CHAT 3D · EXPLORE O INFINITO</footer>
+<script>
+// Música ambiente original, sintetizada localmente pelo navegador.
+const musicButton=document.getElementById('music'), musicText=document.getElementById('musicText'), musicIcon=document.getElementById('musicIcon');
+document.getElementById('year').textContent=new Date().getFullYear();
+let audioContext,master,oscillators=[],musicOn=false;
+function startMusic(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){musicText.textContent='Áudio indisponível';return false;}
+ audioContext=audioContext||new AC();if(audioContext.state==='suspended')audioContext.resume();
+ master=audioContext.createGain();master.gain.value=.0001;master.connect(audioContext.destination);
+ [110,164.81,220,329.63].forEach((hz,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=i%2?'sine':'triangle';o.frequency.value=hz;g.gain.value=i===0?.12:.035;o.connect(g);g.connect(master);o.start();oscillators.push(o);});
+ master.gain.setTargetAtTime(.14,audioContext.currentTime,1);return true;
+}
+function stopMusic(){if(audioContext&&master){master.gain.setTargetAtTime(.0001,audioContext.currentTime,.2);const old=oscillators.slice();setTimeout(()=>old.forEach(o=>{try{o.stop()}catch(e){}}),900);oscillators=[];}}
+musicButton.addEventListener('click',()=>{if(!musicOn){if(!startMusic())return;musicOn=true;musicText.textContent='Música ligada';musicIcon.textContent='♫';musicButton.setAttribute('aria-pressed','true');}else{stopMusic();musicOn=false;musicText.textContent='Música desligada';musicIcon.textContent='♪';musicButton.setAttribute('aria-pressed','false');}});
+
+const status=document.getElementById('shareStatus'), picker=document.getElementById('photoPicker'), preview=document.getElementById('photoPreview'), previewImage=document.getElementById('previewImage'), previewName=document.getElementById('previewName');
+let selectedPhoto=null;
+function pageUrl(){return window.location.href;}
+async function copyText(value){try{await navigator.clipboard.writeText(value);return true;}catch(e){const area=document.createElement('textarea');area.value=value;document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}area.remove();return ok;}}
+document.getElementById('copyLink').addEventListener('click',async()=>{const ok=await copyText(pageUrl());status.textContent=ok?'Link copiado! Agora é só colar onde quiser.':'Não foi possível copiar automaticamente. Copie o endereço do navegador.';});
+document.getElementById('shareLink').addEventListener('click',async()=>{const data={title:'Universo Chat 3D',text:'Vem conhecer o Universo Chat 3D!',url:pageUrl()};if(navigator.share){try{await navigator.share(data);status.textContent='Compartilhamento aberto.';}catch(e){if(e.name!=='AbortError')status.textContent='Não foi possível abrir o compartilhamento.';}}else{const ok=await copyText(pageUrl());status.textContent=ok?'Seu navegador não oferece compartilhamento direto. Link copiado!':'Copie o endereço do navegador para compartilhar.';}});
+document.getElementById('instagram').addEventListener('click',()=>{window.open('https://www.instagram.com/','_blank','noopener,noreferrer');status.textContent='Instagram aberto. Escolha uma publicação ou story e selecione a foto do jogo.';});
+document.getElementById('sharePhoto').addEventListener('click',()=>picker.click());
+picker.addEventListener('change',async()=>{const file=picker.files&&picker.files[0];if(!file)return;if(!file.type.startsWith('image/')){status.textContent='Escolha um arquivo de imagem.';return;}selectedPhoto=file;preview.hidden=false;previewImage.src=URL.createObjectURL(file);previewName.textContent=file.name;
+ if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Universo Chat 3D',text:'Olha essa imagem do Universo Chat 3D!'});status.textContent='Compartilhamento da foto aberto.';}catch(e){if(e.name!=='AbortError')status.textContent='Foto selecionada. Use o Instagram ou o menu de compartilhar do celular.';}}
+ else{status.textContent='Foto selecionada! Abra o Instagram ou use o menu de compartilhar do seu celular para publicar.';}
+});
+
+// Acesso do fundador: credenciais verificadas exclusivamente no servidor.
+const ownerModal=document.getElementById('ownerModal');
+const ownerLogin=document.getElementById('ownerLogin');
+const ownerDashboard=document.getElementById('ownerDashboard');
+const loginStatus=document.getElementById('loginStatus');
+function openOwner(){ownerModal.hidden=false;checkOwner();}
+function closeOwner(){ownerModal.hidden=true;}
+async function checkOwner(){try{const r=await fetch('/api/owner/me',{credentials:'same-origin'});const d=await r.json();ownerLogin.hidden=!!d.authenticated;ownerDashboard.hidden=!d.authenticated;}catch(e){ownerLogin.hidden=false;ownerDashboard.hidden=true;}}
+document.getElementById('ownerOpen').addEventListener('click',openOwner);
+document.getElementById('ownerClose').addEventListener('click',closeOwner);
+ownerModal.addEventListener('click',e=>{if(e.target===ownerModal)closeOwner();});
+ownerLogin.addEventListener('submit',async e=>{e.preventDefault();loginStatus.textContent='Verificando…';try{const r=await fetch('/api/owner/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:document.getElementById('ownerUser').value.trim(),password:document.getElementById('ownerPass').value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Falha no login.');ownerLogin.reset();loginStatus.textContent='';await checkOwner();}catch(err){loginStatus.textContent=err.message;}});
+document.getElementById('ownerLogout').addEventListener('click',async()=>{await fetch('/api/owner/logout',{method:'POST',credentials:'same-origin'});ownerDashboard.hidden=true;ownerLogin.hidden=false;loginStatus.textContent='Você saiu do painel.';});
+
+
+// Painel do dono: links e mural local do navegador.
+(function(){
+ const $=id=>document.getElementById(id);
+ const keys={apk:'uc3d_apk',web:'uc3d_web',ig:'uc3d_ig',photos:'uc3d_photos'};
+ function safeUrl(v){try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+ function refreshLinks(){
+  const apk=safeUrl(localStorage.getItem(keys.apk)||''), web=safeUrl(localStorage.getItem(keys.web)||''), ig=safeUrl(localStorage.getItem(keys.ig)||'');
+  const a=$('officialApkLink'),w=$('officialWebLink');
+  if(apk){a.href=apk;a.classList.remove('disabled');a.removeAttribute('aria-disabled');a.textContent='BAIXAR APK ⬇';}
+  if(web){w.href=web;w.classList.remove('disabled');w.removeAttribute('aria-disabled');w.textContent='ABRIR VERSÃO WEB ➜';}
+  const ib=$('instagram');if(ib&&ig)ib.onclick=()=>window.open(ig,'_blank','noopener,noreferrer');
+ }
+ function renderPhotos(){
+  const root=$('publicGamePhotos');if(!root)return;
+  let items=[];try{items=JSON.parse(localStorage.getItem(keys.photos)||'[]')}catch(e){}
+  root.innerHTML='';
+  if(!items.length){root.innerHTML='<p>As fotos e novidades do jogo aparecerão aqui.</p>';return}
+  items.slice().reverse().forEach(item=>{
+   const card=document.createElement('article');card.style.cssText='margin:14px 0;padding:12px;border:1px solid #ffffff22;border-radius:14px';
+   const img=document.createElement('img');img.src=item.image;img.alt='Foto do jogo';img.style.cssText='width:100%;border-radius:10px;display:block';
+   const p=document.createElement('p');p.textContent=item.caption||'Novidade do jogo';
+   card.append(img,p);root.append(card);
+  });
+ }
+ $('saveOwnerLinks')?.addEventListener('click',()=>{
+  localStorage.setItem(keys.apk,$('ownerApk').value.trim());localStorage.setItem(keys.web,$('ownerWeb').value.trim());localStorage.setItem(keys.ig,$('ownerInstagram').value.trim());
+  refreshLinks();$('ownerLinksStatus').textContent='Links salvos neste navegador.';
+ });
+ $('publishOwnerPhoto')?.addEventListener('click',()=>{
+  const f=$('ownerPhoto').files[0];if(!f||!f.type.startsWith('image/')){$('ownerPhotoStatus').textContent='Escolha uma foto primeiro.';return}
+  if(f.size>1200000){$('ownerPhotoStatus').textContent='A imagem deve ter até 1,2 MB.';return}
+  const reader=new FileReader();reader.onload=()=>{
+   try{const items=JSON.parse(localStorage.getItem(keys.photos)||'[]');items.push({image:reader.result,caption:$('ownerCaption').value.trim(),date:Date.now()});localStorage.setItem(keys.photos,JSON.stringify(items));renderPhotos();$('ownerPhotoStatus').textContent='Foto adicionada ao mural deste navegador.';$('ownerPhoto').value='';$('ownerCaption').value='';}
+   catch(e){$('ownerPhotoStatus').textContent='Não foi possível salvar. Tente uma imagem menor.'}
+  };reader.readAsDataURL(f);
+ });
+ ['apk','web','ig'].forEach(k=>{const id={apk:'ownerApk',web:'ownerWeb',ig:'ownerInstagram'}[k];const el=$(id);if(el)el.value=localStorage.getItem(keys[k])||''});
+ refreshLinks();renderPhotos();
+})();
+
+</script>
+</body></html>
