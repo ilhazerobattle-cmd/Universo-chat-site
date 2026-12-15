@@ -62,6 +62,8 @@ document.getElementById('ownerLogout').addEventListener('click',async()=>{await 
   setBotao($('officialWebLink'),safeUrl(links.web),'ABRIR VERSÃO WEB ➜');
   setBotao($('instagramLink'),safeUrl(links.instagram),'INSTAGRAM 📸');
   setBotao($('discordLink'),safeUrl(links.discord),'DISCORD 💬');
+  const avisoLinks=$('avisoLinks');
+  if(avisoLinks)avisoLinks.hidden=!!(safeUrl(links.apk)||safeUrl(links.web)||safeUrl(links.instagram)||safeUrl(links.discord));
  }
  let camposPreenchidos=false;
  function preencherCampos(links){

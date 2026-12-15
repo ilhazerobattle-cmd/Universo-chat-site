@@ -1,4 +1,9 @@
 {
-  "links": { "apk": "", "web": "", "instagram": "", "discord": "" },
+  "links": {
+    "apk": "https://www.mediafire.com/file/gkocvgvt0b68omc/universo-chat-3d-v1.0.0-1.apk/file",
+    "web": "https://universo-chat-3d-ctso.onrender.com/",
+    "instagram": "https://www.instagram.com/universo_chat_3d/",
+    "discord": "https://discord.gg/DB2VSjVw"
+  },
   "itens": []
 }

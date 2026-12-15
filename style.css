@@ -31,3 +31,4 @@ main{max-width:1050px;margin:auto;padding:0 20px}.quick-actions{display:grid;gri
 @media(max-width:600px){.logo img{width:104px;height:104px}.hero img{height:215px}.quick-actions a{min-height:66px}}
 
 .logo img{border-radius:24px}
+.portal p[hidden]{display:none}

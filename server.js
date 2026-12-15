@@ -19,7 +19,8 @@ if (OWNER_PASSWORD.length < 10) {
 
 // Dados que o dono altera pelo painel. Ficam fora da parte pública do site.
 // Atenção: no plano gratuito do Render o disco é temporário; links salvos
-// podem sumir num novo deploy. Para durar, use um disco persistente (DATA_DIR).
+// pelo painel podem sumir num novo deploy — nesse caso voltam os links
+// oficiais gravados em novidades.json (padrão durável, site-links-fixos).
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const LINKS_FILE = path.join(DATA_DIR, 'links.json');
 const NOVIDADES_FILE = path.join(__dirname, 'novidades.json');
@@ -176,7 +177,9 @@ function escolherLinks(obj) {
   LINK_KEYS.forEach(k => { out[k] = limpaUrl(obj && obj[k]) || ''; });
   return out;
 }
-// Links salvos pelo painel têm prioridade; se ainda não houver, usa os do novidades.json.
+// Links salvos pelo painel têm prioridade total (inclusive apagar um link:
+// campo vazio salvo pelo painel continua vazio). Sem nada salvo pelo painel
+// (ex.: deploy novo no Render grátis), valem os oficiais do novidades.json.
 function linksAtuais() {
   const salvos = lerJson(LINKS_FILE);
   if (salvos) return escolherLinks(salvos);
