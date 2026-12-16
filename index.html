@@ -58,8 +58,8 @@
   <section class="panel portal" id="entrar">
     <small>PORTAL DE ACESSO</small><h2>Pronto para explorar?</h2>
     <p id="avisoLinks" hidden>Adicione o endereço oficial do jogo para ativar a entrada por este site.</p>
-    <a class="main-btn disabled" id="officialWebLink" href="#" aria-disabled="true">VERSÃO WEB EM BREVE <span>✦</span></a><a class="main-btn disabled" id="officialApkLink" href="#" aria-disabled="true">BAIXAR APK <span>⬇</span></a>
-<a class="main-btn disabled" id="instagramLink" href="#" aria-disabled="true">INSTAGRAM <span>📸</span></a><a class="main-btn disabled" id="discordLink" href="#" aria-disabled="true">DISCORD <span>💬</span></a>
+    <a class="main-btn" id="officialWebLink" href="https://universo-chat-3d-ctso.onrender.com/" target="_blank" rel="noopener noreferrer">ABRIR VERSÃO WEB <span>➜</span></a><a class="main-btn" id="officialApkLink" href="https://www.mediafire.com/file/gkocvgvt0b68omc/universo-chat-3d-v1.0.0-1.apk/file" target="_blank" rel="noopener noreferrer">BAIXAR APK <span>⬇</span></a>
+<a class="main-btn" id="instagramLink" href="https://www.instagram.com/universo_chat_3d/" target="_blank" rel="noopener noreferrer">INSTAGRAM <span>📸</span></a><a class="main-btn" id="discordLink" href="https://discord.gg/DB2VSjVw" target="_blank" rel="noopener noreferrer">DISCORD <span>💬</span></a>
   </section>
 </main>
 <nav class="bottom-nav" aria-label="Navegação do site">
@@ -77,7 +77,22 @@
     </form>
     <div id="ownerDashboard" hidden>
       <p class="owner-welcome">Acesso autorizado. Bem-vindo, <b>IIBERTOX</b>.</p>
-            <h3>Links oficiais</h3>
+      <h3>📸 Postar novidade</h3>
+      <p class="postar-dica">Escolha a foto da atualização ou do design novo, escreva o título e publique. Todo mundo vê na seção Novidades.</p>
+      <p class="aviso-salvamento" id="avisoSalvamento" hidden>⚠️ Falta ligar o salvamento das fotos no Render (variável GITHUB_TOKEN). Sem isso a foto sumiria quando o site reiniciar, então publicar fica bloqueado até ligar.</p>
+      <label for="postFoto">Foto da novidade</label>
+      <label class="escolher-foto" for="postFoto">📸 Escolher foto da galeria</label>
+      <input id="postFoto" type="file" accept="image/*" hidden>
+      <div class="post-preview" id="postPreview" hidden><img id="postPreviewImg" alt="Prévia da foto da novidade"></div>
+      <label for="postTitulo">Título</label>
+      <input id="postTitulo" type="text" maxlength="120" placeholder="Ex.: Palácio nas Nuvens chegou!">
+      <label for="postTexto">Texto (opcional se tiver foto)</label>
+      <textarea id="postTexto" rows="3" maxlength="1000" placeholder="Conta o que mudou no jogo…"></textarea>
+      <button class="main-btn publicar-btn" id="publicarNovidade" type="button">PUBLICAR NOVIDADE 📸</button>
+      <p class="login-status" id="postStatus" aria-live="polite"></p>
+      <h3>Posts publicados</h3>
+      <div id="postsPublicados"><p class="postar-dica">Carregando…</p></div>
+      <h3>Links oficiais</h3>
       <label for="ownerApk">Link do APK</label><input id="ownerApk" type="url" maxlength="300" placeholder="https://...">
       <label for="ownerWeb">Link da versão Web</label><input id="ownerWeb" type="url" maxlength="300" placeholder="https://...">
       <label for="ownerInstagram">Link do Instagram</label><input id="ownerInstagram" type="url" maxlength="300" placeholder="https://instagram.com/...">
@@ -88,6 +103,6 @@
     </div>
   </section>
 </div>
-<footer>© <span id="year"></span> UNIVERSO CHAT 3D · EXPLORE O INFINITO · site-links-fixos · 15/12</footer>
+<footer>© <span id="year"></span> UNIVERSO CHAT 3D · EXPLORE O INFINITO · site-postar-fotos · 16/12</footer>
 <script src="/app.js" defer></script>
 </body></html>

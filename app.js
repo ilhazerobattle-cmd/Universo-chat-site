@@ -32,7 +32,7 @@ const ownerDashboard=document.getElementById('ownerDashboard');
 const loginStatus=document.getElementById('loginStatus');
 function openOwner(){ownerModal.hidden=false;checkOwner();}
 function closeOwner(){ownerModal.hidden=true;}
-async function checkOwner(){try{const r=await fetch('/api/owner/me',{credentials:'same-origin'});const d=await r.json();ownerLogin.hidden=!!d.authenticated;ownerDashboard.hidden=!d.authenticated;}catch(e){ownerLogin.hidden=false;ownerDashboard.hidden=true;}}
+async function checkOwner(){try{const r=await fetch('/api/owner/me',{credentials:'same-origin'});const d=await r.json();ownerLogin.hidden=!!d.authenticated;ownerDashboard.hidden=!d.authenticated;if(window.__ucPainel)window.__ucPainel(d);}catch(e){ownerLogin.hidden=false;ownerDashboard.hidden=true;}}
 document.getElementById('ownerOpen').addEventListener('click',openOwner);
 document.getElementById('ownerClose').addEventListener('click',closeOwner);
 ownerModal.addEventListener('click',e=>{if(e.target===ownerModal)closeOwner();});
@@ -80,7 +80,37 @@ document.getElementById('ownerLogout').addEventListener('click',async()=>{await 
  const root=$('novidadesLista'), aviso=$('novidadesAviso');
  let carregouAlgumaVez=false;
  function formatarData(s){const d=new Date(s+'T12:00:00');return isNaN(d)?'':d.toLocaleDateString('pt-BR');}
+ function desenharPosts(itens){
+  const lista=$('postsPublicados');if(!lista)return;
+  lista.textContent='';
+  if(!itens.length){const p=document.createElement('p');p.className='postar-dica';p.textContent='Nenhum post publicado ainda. O primeiro pode ser o de teste!';lista.append(p);return;}
+  itens.forEach(item=>{
+   const linha=document.createElement('div');linha.className='post-publicado';
+   const img=safeUrl(item.imagem);
+   if(img){const i=document.createElement('img');i.src=img;i.alt='';i.loading='lazy';linha.append(i);}
+   else{const d=document.createElement('div');d.className='sem-foto';d.textContent='📝';linha.append(d);}
+   const meio=document.createElement('div');
+   const b=document.createElement('b');b.textContent=String(item.titulo||'Novidade do jogo');meio.append(b);
+   const sm=document.createElement('small');sm.textContent=item.data?formatarData(String(item.data)):'';meio.append(sm);
+   linha.append(meio);
+   const apagar=document.createElement('button');apagar.type='button';apagar.className='apagar-post';apagar.textContent='Apagar';
+   apagar.addEventListener('click',async()=>{
+    if(!confirm('Apagar o post "'+String(item.titulo||'')+'" pra todo mundo?'))return;
+    apagar.disabled=true;apagar.textContent='Apagando…';
+    try{
+     const r=await fetch('/api/owner/novidade/'+encodeURIComponent(item.id),{method:'DELETE',credentials:'same-origin'});
+     const d=await r.json().catch(()=>({}));
+     if(!r.ok)throw new Error(d.error||'Não foi possível apagar.');
+     $('postStatus').textContent='Post apagado.';
+     await carregar();
+    }catch(e){apagar.disabled=false;apagar.textContent='Apagar';$('postStatus').textContent=e.message;}
+   });
+   linha.append(apagar);
+   lista.append(linha);
+  });
+ }
  function desenhar(itens){
+  desenharPosts(itens);
   root.textContent='';
   if(!itens.length){const p=document.createElement('p');p.textContent='Nenhuma novidade por enquanto. Volte mais tarde!';root.append(p);return;}
   itens.forEach(item=>{
@@ -136,4 +166,91 @@ document.getElementById('ownerLogout').addEventListener('click',async()=>{await 
    st.textContent='Links salvos! Já aparecem para o público.';
   }catch(e){st.textContent=e.message;}
  });
+
+ // Painel do dono: postar novidade com foto (o servidor só aceita logado)
+ let salvamentoLigado=true;
+ window.__ucPainel=function(d){
+  salvamentoLigado=!!(d&&d.salvamentoLigado);
+  const avisoSalv=$('avisoSalvamento');
+  if(avisoSalv)avisoSalv.hidden=!(d&&d.authenticated&&!salvamentoLigado);
+  if(d&&d.authenticated)carregar();
+ };
+ const postFoto=$('postFoto'), postPreview=$('postPreview'), postPreviewImg=$('postPreviewImg');
+ let fotoPronta=null; // Blob JPEG já diminuído no celular
+ async function diminuirFoto(file){
+  const url=URL.createObjectURL(file);
+  try{
+   const img=await new Promise((ok,erro)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=erro;i.src=url;});
+   for(const [lado,qualidade] of [[1280,.82],[1024,.7],[800,.6]]){
+    const escala=Math.min(1,lado/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*escala));
+    canvas.height=Math.max(1,Math.round(img.naturalHeight*escala));
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    const blob=await new Promise(ok=>canvas.toBlob(ok,'image/jpeg',qualidade));
+    if(blob&&(blob.size<=850*1024||lado===800))return blob;
+   }
+   return null;
+  }finally{URL.revokeObjectURL(url);}
+ }
+ if(postFoto)postFoto.addEventListener('change',async()=>{
+  const file=postFoto.files&&postFoto.files[0];
+  fotoPronta=null;postPreview.hidden=true;
+  if(!file)return;
+  if(!file.type.startsWith('image/')){$('postStatus').textContent='Escolha um arquivo de imagem.';return;}
+  $('postStatus').textContent='Preparando a foto…';
+  try{
+   fotoPronta=await diminuirFoto(file);
+   if(!fotoPronta)throw new Error('sem foto');
+   if(postPreviewImg.src.startsWith('blob:'))URL.revokeObjectURL(postPreviewImg.src);
+   postPreviewImg.src=URL.createObjectURL(fotoPronta);
+   postPreview.hidden=false;
+   $('postStatus').textContent='Foto pronta! Escreva o título e toque em PUBLICAR.';
+  }catch(e){$('postStatus').textContent='Não consegui ler essa foto. Escolha outra imagem.';}
+ });
+ function blobParaBase64(blob){
+  return blob.arrayBuffer().then(buf=>{
+   const bytes=new Uint8Array(buf);let bin='';
+   for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+   return btoa(bin);
+  });
+ }
+ const botaoPublicar=$('publicarNovidade');
+ if(botaoPublicar)botaoPublicar.addEventListener('click',async()=>{
+  const st=$('postStatus');
+  const titulo=$('postTitulo').value.trim(), textoPost=$('postTexto').value.trim();
+  if(!salvamentoLigado){st.textContent='Falta ligar o salvamento das fotos no Render (GITHUB_TOKEN). Nada foi publicado.';return;}
+  if(!titulo){st.textContent='Escreva um título para a novidade.';$('postTitulo').focus();return;}
+  if(!fotoPronta&&!textoPost){st.textContent='Escolha uma foto ou escreva um texto para publicar.';return;}
+  botaoPublicar.disabled=true;botaoPublicar.textContent='PUBLICANDO…';
+  try{
+   const corpo={titulo,texto:textoPost};
+   if(fotoPronta)corpo.fotoBase64=await blobParaBase64(fotoPronta);
+   const r=await fetch('/api/owner/novidade',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(corpo)});
+   const d=await r.json().catch(()=>({}));
+   if(r.status===401)throw new Error('Sessão expirou. Entre no painel de novo.');
+   if(!r.ok)throw new Error(d.error||'Não foi possível publicar.');
+   $('postTitulo').value='';$('postTexto').value='';postFoto.value='';
+   fotoPronta=null;postPreview.hidden=true;
+   st.textContent='Publicado! Já aparece nas Novidades pra todo mundo. 🎉';
+   await carregar();
+  }catch(e){st.textContent=e.message;}
+  botaoPublicar.disabled=false;botaoPublicar.textContent='PUBLICAR NOVIDADE 📸';
+ });
+
+ // Barra inferior: destaque acompanha a seção que está na tela
+ const navLinks=[...document.querySelectorAll('.bottom-nav a')];
+ const secoes=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ function destacarNav(){
+  const marca=window.scrollY+window.innerHeight*0.45;
+  let atual=secoes[0];
+  secoes.forEach(sec=>{if(sec.offsetTop<=marca)atual=sec;});
+  navLinks.forEach(a=>a.classList.toggle('selected',a.getAttribute('href')==='#'+(atual&&atual.id)));
+ }
+ navLinks.forEach(a=>a.addEventListener('click',()=>{
+  navLinks.forEach(x=>x.classList.toggle('selected',x===a));
+ }));
+ window.addEventListener('scroll',destacarNav,{passive:true});
+ window.addEventListener('resize',destacarNav);
+ destacarNav();
 })();

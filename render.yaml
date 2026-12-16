@@ -14,3 +14,8 @@ services:
         sync: false
       - key: SESSION_SECRET
         generateValue: true
+      # Token fine-grained só deste repositório (Contents: read/write),
+      # para o Painel do fundador salvar fotos de novidades sem sumirem
+      # no disco temporário. Colar só no Render, nunca no GitHub/chat.
+      - key: GITHUB_TOKEN
+        sync: false
